@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pay</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+            color: #fff;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            text-align: center;
+            /* Запобігаємо виділенню тексту, як у справжньому додатку */
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Стиль анімованої галочки */
+        .svg-box {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke: #34c759; /* Apple Green */
+            fill: none;
+            animation: drawCircle 0.7s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .check {
+            stroke-dasharray: 50;
+            stroke-dashoffset: 50;
+            stroke: #34c759;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            animation: drawCheck 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.7s forwards;
+        }
+
+        /* Текстові блоки */
+        .status {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: appear 0.5s ease-out 1.1s forwards;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: 500;
+            color: #fff;
+            opacity: 0;
+            animation: appear 0.5s ease-out 1.3s forwards;
+        }
+
+        /* Анімації */
+        @keyframes drawCircle {
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes drawCheck {
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Сяйво навколо іконки */
+        .glow-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90px;
+            height: 90px;
+            background: rgba(52, 199, 89, 0.2);
+            filter: blur(20px);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in 1.2s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="svg-box">
+            <div class="glow-effect"></div>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="circle" cx="26" cy="26" r="25"/>
+                <path class="check" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+        </div>
+
+        <div class="status">Оплата успішна</div>
+        <div class="amount">-120 грн</div>
+    </div>
+
+</body>
+</html>
